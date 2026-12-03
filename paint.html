@@ -365,8 +365,10 @@ function floodFill(startX, startY, color) {
     const width = canvas.width;
     const height = canvas.height;
 
-    if (startX < 0 || startX >= width ||
-        startY < 0 || startY >= height) {
+    if (
+        startX < 0 || startX >= width ||
+        startY < 0 || startY >= height
+    ) {
         return;
     }
 
@@ -471,6 +473,7 @@ function startDrawing(e) {
     const pos = getPosition(e);
 
     // STRUMENTO TESTO
+
     if (tool === "text") {
         const text = prompt("Inserisci il testo:");
 
@@ -485,6 +488,7 @@ function startDrawing(e) {
         }
 
         // RITORNA AUTOMATICAMENTE ALLA MATITA
+
         tool = "pencil";
 
         document.querySelectorAll("[data-tool]").forEach(b => {
@@ -499,58 +503,6 @@ function startDrawing(e) {
     }
 
     // STRUMENTO SECCHIELLO
-    if (tool === "fill") {
-        saveState();
-
-        floodFill(
-            Math.floor(pos.x),
-            Math.floor(pos.y),
-            colorInput.value
-        );
-
-        statusText.textContent = "Area riempita";
-        return;
-    }
-
-    // ALTRI STRUMENTI
-    drawing = true;
-
-    startX = pos.x;
-    startY = pos.y;
-
-    if (canvas.setPointerCapture) {
-        canvas.setPointerCapture(e.pointerId);
-    }
-
-    saveState();
-    setupStroke();
-
-    snapshot = ctx.getImageData(
-        0, 0, canvas.width, canvas.height
-    );
-
-    if (tool === "pencil" || tool === "brush" || tool === "eraser") {
-        if (tool === "brush") {
-            ctx.lineWidth = Number(sizeInput.value) * 2;
-        }
-
-        if (tool === "eraser") {
-            ctx.strokeStyle = "#ffffff";
-            ctx.lineWidth = Number(sizeInput.value) * 3;
-        }
-
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-        ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
-        ctx.stroke();
-    }
-}
-    
-
-        return;
-    }
-
-    // STRUMENTO SECCHIELLO
 
     if (tool === "fill") {
         saveState();
@@ -583,7 +535,11 @@ function startDrawing(e) {
         0, 0, canvas.width, canvas.height
     );
 
-    if (tool === "pencil" || tool === "brush" || tool === "eraser") {
+    if (
+        tool === "pencil" ||
+        tool === "brush" ||
+        tool === "eraser"
+    ) {
         if (tool === "brush") {
             ctx.lineWidth = Number(sizeInput.value) * 2;
         }
@@ -609,7 +565,11 @@ function draw(e) {
 
     const pos = getPosition(e);
 
-    if (tool === "pencil" || tool === "brush" || tool === "eraser") {
+    if (
+        tool === "pencil" ||
+        tool === "brush" ||
+        tool === "eraser"
+    ) {
         setupStroke();
 
         if (tool === "brush") {
@@ -677,6 +637,8 @@ function stopDrawing() {
 
     statusText.textContent = "Disegno aggiornato";
 }
+
+// EVENTI CANVAS
 
 canvas.addEventListener("pointerdown", startDrawing);
 canvas.addEventListener("pointermove", draw);
