@@ -471,19 +471,35 @@ function startDrawing(e) {
     const pos = getPosition(e);
 
     // STRUMENTO TESTO
+// STRUMENTO TESTO
 
-    if (tool === "text") {
-        const text = prompt("Inserisci il testo:");
+if (tool === "text") {
+    const text = prompt("Inserisci il testo:");
 
-        if (text) {
-            saveState();
+    if (text && text.trim() !== "") {
+        saveState();
 
-            ctx.font = `${Math.max(16, Number(sizeInput.value) * 4)}px Arial`;
-            ctx.fillStyle = colorInput.value;
-            ctx.fillText(text, pos.x, pos.y);
+        ctx.font = `${Math.max(16, Number(sizeInput.value) * 4)}px Arial`;
+        ctx.fillStyle = colorInput.value;
+        ctx.fillText(text, pos.x, pos.y);
 
-            statusText.textContent = "Testo inserito";
-        }
+        statusText.textContent = "Testo inserito";
+    }
+
+    // RITORNA AUTOMATICAMENTE ALLA MATITA
+    tool = "pencil";
+
+    document.querySelectorAll("[data-tool]").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    document.querySelector('[data-tool="pencil"]').classList.add("active");
+
+    statusText.textContent = "Testo completato. Puoi continuare a disegnare.";
+
+    return;
+}
+    
 
         return;
     }
