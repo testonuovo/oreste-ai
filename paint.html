@@ -157,6 +157,54 @@ input[type="range"] {
     gap: 8px;
 }
 
+/* FINESTRA INSERIMENTO TESTO */
+
+.text-dialog {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.text-dialog[hidden] {
+    display: none;
+}
+
+.text-dialog-content {
+    background: #222a3b;
+    color: white;
+    padding: 22px;
+    border-radius: 12px;
+    width: min(90%, 350px);
+    box-shadow: 0 5px 25px #0008;
+}
+
+.text-dialog-content h3 {
+    margin-top: 0;
+}
+
+.text-dialog input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid #53627b;
+    font-size: 16px;
+}
+
+.text-dialog button {
+    padding: 10px 15px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #3995ef;
+    color: white;
+    cursor: pointer;
+}
+
 @media(max-width: 650px) {
     .toolbar { width: 155px; padding: 9px; }
     .canvas-area { padding: 8px; }
@@ -199,6 +247,7 @@ input[type="range"] {
 
     <div class="section">
         <h3>Colori</h3>
+
         <div class="control">
             <label for="color">Colore principale</label>
             <input type="color" id="color" value="#111111">
@@ -243,13 +292,30 @@ input[type="range"] {
 
     <div class="status">
         <span id="statusText">Pronto per disegnare</span>
-        <span>Oreste Paint 1.1</span>
+        <span>Oreste Paint 1.2</span>
     </div>
 </section>
 
 </main>
 
 <input type="file" id="fileInput" accept="image/*" hidden>
+
+<!-- FINESTRA TESTO -->
+
+<div id="textDialog" class="text-dialog" hidden>
+    <div class="text-dialog-content">
+        <h3>Inserisci il testo</h3>
+
+        <input
+            type="text"
+            id="textInput"
+            placeholder="Scrivi qui il tuo testo..."
+        >
+
+        <button type="button" onclick="confirmText()">Inserisci</button>
+        <button type="button" onclick="cancelText()">Annulla</button>
+    </div>
+</div>
 
 <script>
 const canvas = document.getElementById("paintCanvas");
@@ -260,14 +326,20 @@ const sizeInput = document.getElementById("size");
 const sizeValue = document.getElementById("sizeValue");
 const statusText = document.getElementById("statusText");
 
+const textDialog = document.getElementById("textDialog");
+const textInput = document.getElementById("textInput");
+
 let tool = "pencil";
 let drawing = false;
 let startX = 0;
 let startY = 0;
 let snapshot = null;
+let textPosition = null;
 
 let undoStack = [];
 let redoStack = [];
+
+// INIZIALIZZA TELA
 
 ctx.fillStyle = "#ffffff";
 ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -338,7 +410,7 @@ document.querySelectorAll("[data-tool]").forEach(button => {
     });
 });
 
-// POSIZIONE DEL MOUSE
+// POSIZIONE SUL CANVAS
 
 function getPosition(e) {
     const rect = canvas.getBoundingClientRect();
@@ -463,6 +535,88 @@ function floodFill(startX, startY, color) {
     ctx.putImageData(imageData, 0, 0);
 }
 
+// RITORNO AUTOMATICO ALLA MATITA
+
+function selectPencil() {
+    tool = "pencil";
+
+    document.querySelectorAll("[data-tool]").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    document.querySelector('[data-tool="pencil"]').classList.add("active");
+}
+
+// APERTURA FINESTRA TESTO
+
+function openTextDialog(pos) {
+    textPosition = pos;
+
+    textInput.value = "";
+    textDialog.hidden = false;
+
+    textInput.focus();
+
+    statusText.textContent = "Scrivi il testo da inserire";
+}
+
+// CONFERMA TESTO
+
+function confirmText() {
+    const text = textInput.value.trim();
+
+    if (text && textPosition) {
+        saveState();
+
+        ctx.save();
+
+        ctx.font = `${Math.max(16, Number(sizeInput.value) * 4)}px Arial`;
+        ctx.fillStyle = colorInput.value;
+        ctx.textBaseline = "top";
+
+        ctx.fillText(
+            text,
+            textPosition.x,
+            textPosition.y
+        );
+
+        ctx.restore();
+
+        statusText.textContent = "Testo inserito correttamente";
+    } else {
+        statusText.textContent = "Inserimento testo annullato";
+    }
+
+    textDialog.hidden = true;
+    textPosition = null;
+
+    selectPencil();
+}
+
+// ANNULLA TESTO
+
+function cancelText() {
+    textDialog.hidden = true;
+    textPosition = null;
+
+    selectPencil();
+
+    statusText.textContent = "Inserimento testo annullato";
+}
+
+// INVIO PER CONFERMARE IL TESTO
+
+textInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        confirmText();
+    }
+
+    if (e.key === "Escape") {
+        cancelText();
+    }
+});
+
 // INIZIO DISEGNO
 
 function startDrawing(e) {
@@ -475,30 +629,7 @@ function startDrawing(e) {
     // STRUMENTO TESTO
 
     if (tool === "text") {
-        const text = prompt("Inserisci il testo:");
-
-        if (text && text.trim() !== "") {
-            saveState();
-
-            ctx.font = `${Math.max(16, Number(sizeInput.value) * 4)}px Arial`;
-            ctx.fillStyle = colorInput.value;
-            ctx.fillText(text, pos.x, pos.y);
-
-            statusText.textContent = "Testo inserito";
-        }
-
-        // RITORNA AUTOMATICAMENTE ALLA MATITA
-
-        tool = "pencil";
-
-        document.querySelectorAll("[data-tool]").forEach(b => {
-            b.classList.remove("active");
-        });
-
-        document.querySelector('[data-tool="pencil"]').classList.add("active");
-
-        statusText.textContent = "Testo completato. Puoi continuare a disegnare.";
-
+        openTextDialog(pos);
         return;
     }
 
@@ -736,12 +867,12 @@ document.getElementById("fileInput").addEventListener("change", e => {
 // SCORCIATOIE TASTIERA
 
 document.addEventListener("keydown", e => {
-    if (e.ctrlKey && e.key.toLowerCase() === "z") {
+    if (textDialog.hidden && e.ctrlKey && e.key.toLowerCase() === "z") {
         e.preventDefault();
         undo();
     }
 
-    if (e.ctrlKey && e.key.toLowerCase() === "y") {
+    if (textDialog.hidden && e.ctrlKey && e.key.toLowerCase() === "y") {
         e.preventDefault();
         redo();
     }
