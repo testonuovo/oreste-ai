@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oreste AI - Video Corso</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #07111f;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.course {
+    width: 100%;
+    max-width: 1150px;
+    min-height: 100vh;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.logo {
+    color: #43d9ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.subtitle {
+    color: #9eb4cc;
+    font-size: 13px;
+}
+
+.progress-area {
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #9eb4cc;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.progress {
+    height: 6px;
+    background: #1c3046;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #00aaff, #43e5ff);
+    transition: width .4s;
+}
+
+.scene {
+    display: none;
+    flex: 1;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    min-height: 450px;
+    animation: fade .5s ease;
+}
+
+.scene.active {
+    display: grid;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scene-image {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 22px;
+    border: 1px solid #24415e;
+    box-shadow: 0 0 35px rgba(0,170,255,.13);
+    background: #10243a;
+}
+
+.scene-content h1 {
+    font-size: clamp(28px, 4vw, 43px);
+    color: #43d9ff;
+    margin-bottom: 20px;
+}
+
+.scene-content p {
+    color: #d3e2f2;
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #1b9cc9;
+    border-radius: 30px;
+    color: #43d9ff;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button {
+    border: 1px solid #244b6c;
+    background: #12263c;
+    color: white;
+    border-radius: 30px;
+    padding: 13px 22px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: #087eae;
+    border-color: #43d9ff;
+}
+
+button.primary {
+    background: #008fc4;
+    border-color: #43d9ff;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#status {
+    text-align: center;
+    color: #43d9ff;
+    min-height: 25px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #718ba5;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width:750px) {
+    .scene.active {
+        grid-template-columns: 1fr;
+    }
+
+    .scene-image {
+        height: 230px;
+    }
+
+    .scene {
+        gap: 15px;
+    }
+
+    .course {
+        padding: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="course">
+
+<header>
+    <div>
+        <div class="logo">✦ ORESTE AI</div>
+        <div class="subtitle">Il tuo assistente intelligente</div>
+    </div>
+
+    <div class="subtitle">VIDEO CORSO UFFICIALE DEL PROGETTO</div>
+</header>
+
+<div class="progress-area">
+    <div class="progress-info">
+        <span id="scene-number">SCENA 1 DI 5</span>
+        <span id="percentage">20%</span>
+    </div>
+    <div class="progress">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+</div>
+
+<!-- SCENA 1 -->
+<section class="scene active">
+<img class="scene-image"
+     src="https://i.ibb.co/G49SwrzF/scena1.jpg"
+     alt="Copertina Oreste AI">
+    <div class="scene-content">
+        <span class="tag">BENVENUTI NEL CORSO</span>
+
+        <h1>ORESTE AI</h1>
+
+        <p>Benvenuti nel mondo di Oreste AI!
+
+Sono il vostro assistente digitale intelligente.
+
+Sono nato con un obiettivo: mettere la tecnologia al servizio delle persone, offrendo strumenti utili, creatività, innovazione e nuove possibilità.
+
+In questo corso vi accompagnerò alla scoperta delle mie funzionalità.
+
+Siete pronti? Cominciamo!</p>
+    </div>
+
+</section>
+
+<!-- SCENA 2 -->
+<section class="scene">
+<img class="scene-image"
+     src="https://i.ibb.co/0yhhbP5T/scena2.jpg"
+     alt="Chi è Oreste AI">
+    <div class="scene-content">
+        <span class="tag">CONOSCIAMOCI</span>
+
+        <h1>CHI È ORESTE AI?</h1>
+
+        <p>Oreste AI è un assistente digitale intelligente con cui puoi interagire in italiano, attraverso la voce oppure scrivendo i tuoi messaggi.
+
+Può aiutarti nelle attività quotidiane, rispondere alle tue richieste e accompagnarti nell'utilizzo delle sue funzionalità.
+
+Il suo obiettivo è rendere la tecnologia più accessibile e semplice da utilizzare.</p>
+    </div>
+
+</section>
+
+<!-- SCENA 3 -->
+<section class="scene">
+<img class="scene-image"
+     src="https://i.ibb.co/60gTVDRP/scena3.jpg"
+     alt="Funzionalità di Oreste AI">
+    <div class="scene-content">
+        <span class="tag">SCOPRI LE POSSIBILITÀ</span>
+
+        <h1>LE FUNZIONI DI ORESTE AI</h1>
+
+        <p>Oreste AI è un assistente digitale ricco di funzionalità.
+
+Puoi parlargli attraverso il riconoscimento vocale oppure scrivere direttamente le tue richieste.
+
+Puoi chiedergli informazioni, fare domande e ottenere risposte.
+
+Puoi consultare le informazioni meteo, utilizzare il timer e la sveglia, effettuare ricerche online e ricevere suggerimenti e messaggi motivazionali.
+
+Puoi anche accedere alla meditazione per ritagliarti un momento di tranquillità.
+
+Con i comandi vocali puoi aprire le applicazioni di Oreste OS.
+
+Oreste AI mette insieme assistenza, utilità quotidiane, creatività e benessere in un unico ambiente digitale.</p>
+<div style="margin-top:22px;">
+    <a href="https://testonuovo.github.io/oreste-ai/comandi-oreste-ai.html"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="
+       display:inline-block;
+       padding:13px 22px;
+       background:#008fc4;
+       color:white;
+       text-decoration:none;
+       border:1px solid #43d9ff;
+       border-radius:30px;
+       font-weight:bold;
+       box-shadow:0 0 15px rgba(0,170,255,.25);
+       ">
+       📖 SCOPRI TUTTI I COMANDI DI ORESTE AI
+    </a>
+</div>  
+</div>
+
+</section>
+
+<!-- SCENA 4 -->
+<section class="scene">
+   <img class="scene-image"
+     src="https://i.ibb.co/fz1dQnkZ/scena4.jpg"
+     alt="Oreste OS">
+
+    <div class="scene-content">
+        <span class="tag">IL TUO AMBIENTE OPERATIVO</span>
+
+        <h1>SCOPRI ORESTE OS</h1>
+
+        <p>Oreste OS è l'ambiente operativo integrato nel progetto Oreste AI.
+
+Ti permette di utilizzare cinque applicazioni direttamente dal suo desktop.
+
+La Calcolatrice ti permette di eseguire calcoli in modo semplice e veloce.
+
+Oreste Browser ti permette di navigare su Internet.
+
+L'Antivirus è lo strumento dedicato alla sicurezza del sistema.
+
+Il Blocco Note ti permette di scrivere e organizzare i tuoi appunti.
+
+Oreste Paint ti permette di disegnare e dare spazio alla creatività.
+
+Oreste OS: semplicità, utilità e creatività in un solo spazio.</p>
+    </div>
+
+</section>
+
+<!-- SCENA 5 -->
+<section class="scene">
+    <img class="scene-image"
+     src="https://i.ibb.co/ZrsjyF1/scena5.jpg"
+     alt="Tecnologia al servizio delle persone">
+
+    <div class="scene-content">
+        <span class="tag">IL VALORE DELLA TECNOLOGIA</span>
+
+        <h1>TECNOLOGIA AL SERVIZIO DELLE PERSONE</h1>
+
+        <p>Oreste AI non è soltanto un progetto tecnologico.
+
+È anche uno spazio dedicato alla motivazione, al benessere, alla creatività e alla solidarietà.
+
+Nella sezione Motivazione puoi trovare pensieri e messaggi per affrontare la giornata con positività.
+
+Nella sezione Meditazione puoi concederti un momento di tranquillità e rilassamento.
+
+Oreste AI sostiene anche iniziative indipendenti di sensibilizzazione sociale, come il portale personale Io sto con Amnesty, che promuove la conoscenza delle campagne e delle petizioni ufficiali di Amnesty International.
+
+Crediamo che la tecnologia possa essere uno strumento al servizio delle persone, della solidarietà e dell'inclusione.
+
+Oreste AI: innovazione con un cuore umano!</p>
+    </div>
+
+</section>
+
+<!-- CONTROLLI -->
+
+<div class="controls">
+
+    <button id="prev-btn" disabled>
+        ← INDIETRO
+    </button>
+
+    <button id="speak-btn" class="primary">
+        🔊 ASCOLTA
+    </button>
+
+    <button id="stop-btn">
+        ⏹ FERMA
+    </button>
+
+    <button id="next-btn">
+        AVANTI →
+    </button>
+
+    <button id="fullscreen-btn">
+        ⛶ SCHERMO INTERO
+    </button>
+
+</div>
+
+<div id="status">
+    Benvenuto nel Video-Corso Oreste AI.
+</div>
+
+<footer>
+    © 2026 Oreste De Chiara – Oreste AI
+</footer>
+
+</main>
+
+<script>
+
+// ELEMENTI
+
+const scenes = document.querySelectorAll(".scene");
+
+const prevBtn = document.getElementById("prev-btn");
+const nextBtn = document.getElementById("next-btn");
+const speakBtn = document.getElementById("speak-btn");
+const stopBtn = document.getElementById("stop-btn");
+const fullscreenBtn = document.getElementById("fullscreen-btn");
+
+const statusBox = document.getElementById("status");
+const progressFill = document.getElementById("progress-fill");
+const sceneNumber = document.getElementById("scene-number");
+const percentage = document.getElementById("percentage");
+
+let current = 0;
+let italianVoice = null;
+
+// CERCA VOCE ITALIANA
+
+function trovaVoceItaliana() {
+
+    const voices = speechSynthesis.getVoices();
+
+    return voices.find(voice =>
+        voice.lang &&
+        voice.lang.toLowerCase().startsWith("it")
+    ) || null;
+}
+
+// AGGIORNA INTERFACCIA
+
+function aggiornaInterfaccia() {
+
+    scenes.forEach((scene, index) => {
+        scene.classList.toggle("active", index === current);
+    });
+
+    const percent = Math.round(
+        ((current + 1) / scenes.length) * 100
+    );
+
+    progressFill.style.width = percent + "%";
+
+    sceneNumber.textContent =
+        "SCENA " + (current + 1) + " DI " + scenes.length;
+
+    percentage.textContent = percent + "%";
+
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === scenes.length - 1;
+}
+
+// LEGGI SCENA
+
+function parlaScena() {
+
+    if (!("speechSynthesis" in window)) {
+
+        statusBox.textContent =
+            "Sintesi vocale non disponibile.";
+
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const testo =
+        scenes[current].querySelector("p").innerText.trim();
+
+    const voce = new SpeechSynthesisUtterance(testo);
+
+    voce.lang = "it-IT";
+    voce.rate = 0.95;
+    voce.pitch = 1;
+    voce.volume = 1;
+
+    italianVoice = trovaVoceItaliana();
+
+    if (italianVoice) {
+        voce.voice = italianVoice;
+    }
+
+    voce.onstart = () => {
+
+        statusBox.textContent =
+            "🔊 Oreste AI sta presentando la scena " +
+            (current + 1);
+
+    };
+
+    voce.onend = () => {
+
+        statusBox.textContent =
+            "✅ Scena " + (current + 1) + " completata.";
+
+    };
+
+    voce.onerror = (event) => {
+
+        statusBox.textContent =
+            "Errore vocale: " + event.error;
+
+    };
+
+    speechSynthesis.speak(voce);
+}
+
+// CAMBIA SCENA
+
+function cambiaScena(numero) {
+
+    if (numero < 0 || numero >= scenes.length) return;
+
+    speechSynthesis.cancel();
+
+    current = numero;
+
+    aggiornaInterfaccia();
+
+    parlaScena();
+}
+
+// EVENTI
+
+prevBtn.addEventListener("click", () => {
+    cambiaScena(current - 1);
+});
+
+nextBtn.addEventListener("click", () => {
+    cambiaScena(current + 1);
+});
+
+speakBtn.addEventListener("click", parlaScena);
+
+stopBtn.addEventListener("click", () => {
+
+    speechSynthesis.cancel();
+
+    statusBox.textContent = "⏹ Presentazione fermata.";
+
+});
+
+fullscreenBtn.addEventListener("click", async () => {
+
+    try {
+
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+
+    } catch (error) {
+
+        statusBox.textContent =
+            "Schermo intero non disponibile.";
+
+    }
+
+});
+
+// CARICAMENTO VOCI
+
+if ("speechSynthesis" in window) {
+
+    italianVoice = trovaVoceItaliana();
+
+    speechSynthesis.onvoiceschanged = () => {
+        italianVoice = trovaVoceItaliana();
+    };
+
+}
+
+// AVVIO
+
+aggiornaInterfaccia();
+
+</script>
+
+</body>
+</html>
