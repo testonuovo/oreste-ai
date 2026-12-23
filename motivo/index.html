@@ -1,1 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Motivo.js – Libreria motivazionale</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #1e90ff;
+    color: white;
+    text-align: center;
+    padding: 50px 15px;
+}
+
+h1 {
+    color: red;
+}
+
+h2 {
+    color: white;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    background: yellow;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#msg, #ora {
+    font-size: 1.2em;
+    margin-top: 20px;
+    color: yellow;
+}
+
+#msg {
+    font-weight: bold;
+    min-height: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌟 Motivo.js</h1>
+
+<h2>Uno spazio per ritrovare la motivazione</h2>
+
+<p>Libreria motivazionale JavaScript</p>
+
+<button onclick="Motivo.mostra('msg','ora')">
+    💡 Mostra messaggio
+</button>
+
+<p id="msg"></p>
+
+<p>
+    Ora: <span id="ora"></span>
+</p>
+
+<button onclick="Motivo.speak(document.getElementById('msg').textContent)">
+    🔊 Ascolta messaggio
+</button>
+
+<button onclick="Motivo.fermaVoce()">
+    ⏹ Ferma voce
+</button>
+
+<hr>
+
+<p>
+    Motivo.js è una libreria JavaScript autonoma,
+    utilizzabile nei propri progetti web.
+</p>
+
+<p>Autore: Oreste De Chiara</p>
+
+<p id="versione"></p>
+
+<script src="motivo.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    Motivo.avviaOrologio("ora");
+
+    document.getElementById("versione").textContent =
+        "Versione " + Motivo.versione;
+
+});
+</script>
+
+</body>
+</html>
