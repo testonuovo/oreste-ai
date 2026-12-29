@@ -83,7 +83,68 @@ button:hover {
     Motivo.js è una libreria JavaScript autonoma,
     utilizzabile nei propri progetti web.
 </p>
+<div id="guida-motivo">
 
+<h3>📘 Come integrare Motivo.js nel tuo sito web</h3>
+
+<p>
+Puoi utilizzare Motivo.js gratuitamente nel tuo progetto web
+in pochi semplici passaggi.
+</p>
+
+<h4>1. Collega la libreria</h4>
+
+<p>
+Inserisci questo codice prima della chiusura del tag body:
+</p>
+
+<pre><code>&lt;script src="https://testonuovo.github.io/motivo-js/motivo.js"&gt;&lt;/script&gt;</code></pre>
+
+<h4>2. Crea gli elementi HTML</h4>
+
+<p>
+Inserisci un pulsante e due elementi HTML:
+uno per il messaggio e uno per l'orario.
+</p>
+
+<pre><code>&lt;button onclick="Motivo.mostra('msg','ora')"&gt;
+  Mostra messaggio
+&lt;/button&gt;
+
+&lt;p id="msg"&gt;&lt;/p&gt;
+&lt;p id="ora"&gt;&lt;/p&gt;</code></pre>
+
+<h4>3. Avvia l'orologio</h4>
+
+<p>
+Aggiungi questo codice dopo il collegamento alla libreria:
+</p>
+
+<pre><code>&lt;script&gt;
+Motivo.avviaOrologio("ora");
+&lt;/script&gt;</code></pre>
+
+<h4>4. Mostra un messaggio motivazionale</h4>
+
+<p>
+Quando il visitatore clicca sul pulsante,
+Motivo.js visualizza un messaggio casuale
+e aggiorna l'orario.
+</p>
+
+<h4>5. Verifica il funzionamento</h4>
+
+<p>
+Salva la pagina HTML e aprila nel browser.
+Se tutto è corretto, potrai utilizzare
+la tua libreria motivazionale!
+</p>
+
+<h4>💡 Autore</h4>
+<p><strong>Motivo.js – Libreria motivazionale di Oreste AI</strong></p>
+<p>Ideata e sviluppata da Oreste De Chiara.</p>
+
+</div>
 <p>Autore: Oreste De Chiara</p>
 
 <p id="versione"></p>
