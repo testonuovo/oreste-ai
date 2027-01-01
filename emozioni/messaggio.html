@@ -45,13 +45,13 @@ function parla() {
     window.speechSynthesis.cancel();
 
     const testo = "Ecco il messaggio per te. Sii felice anche quando non ce la fai, trova la forza in te stesso. Credi in te stesso.";
-    
-    const voce = new SpeechSyntetisUtterance(testo);
+
+    const voce = new SpeechSynthesisUtterance(testo);
     voce.lang = "it-IT";
     voce.rate = 0.9;
     voce.pitch = 1;
-   window.speechSynthesis.speak(voce);
-    
+
+    window.speechSynthesis.speak(voce);
 }
 </script>
 
