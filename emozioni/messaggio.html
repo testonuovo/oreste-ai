@@ -1,23 +1,59 @@
 <!DOCTYPE html>
-<html>
+<html lang="it">
 <head>
-<title>messaggio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messaggio - Oreste AI</title>
+
 <style>
-body{
-background-color:green;
+body {
+    background-color: green;
+    text-align: center;
 }
-h1{
-color:blue;
-text-align:center;
+
+h1 {
+    color: blue;
+    text-align: center;
+}
+
+button {
+    background-color: red;
+    color: white;
+    font-size: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
 }
 </style>
 </head>
-<body>
 
+<body>
 
 <h1>Ecco il messaggio per te</h1>
 <h1>&#128512;</h1>
-<h1>sii felice anche quando non ce la fai,trova la forza in te stesso</h1>
+<h1>sii felice anche quando non ce la fai, trova la forza in te stesso</h1>
 <h1>credi in te stesso</h1>
+
+<button onclick="parla()">🔊 ASCOLTA IL MESSAGGIO</button>
+
+<button onclick="window.speechSynthesis.cancel()">⏹ FERMA</button>
+
+<script>
+function parla() {
+    window.speechSynthesis.cancel();
+
+    const testo = "Ecco il messaggio per te. Sii felice anche quando non ce la fai, trova la forza in te stesso. Credi in te stesso.";
+
+    const voce = new SpeechSynthesisUtterance(testo);
+    voce.lang = "it-IT";
+    voce.rate = 0.9;
+    voce.pitch = 1;
+
+    window.speechSynthesis.speak(voce);
+}
+</script>
+
 </body>
 </html>
